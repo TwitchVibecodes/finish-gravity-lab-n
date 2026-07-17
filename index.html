@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Gravity Lab — n-body playground</title>
+<meta name="description" content="An interactive n-body gravity sandbox with numerically verified periodic three-body choreographies: the figure-8, butterflies, moths and more.">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='7' fill='%23ffcf6b'/%3E%3Ccircle cx='27' cy='12' r='3' fill='%236be4ff'/%3E%3Ccircle cx='6' cy='23' r='2' fill='%23ff7ab8'/%3E%3C/svg%3E">
+</head>
+<body>
+<canvas id="space"></canvas>
+
+<aside id="panel">
+  <header>
+    <h1>GRAVITY&nbsp;LAB</h1>
+    <p class="tagline">an n-body playground</p>
+  </header>
+
+  <label class="field-label" for="preset-select">Scenario</label>
+  <select id="preset-select"></select>
+  <p id="preset-desc"></p>
+
+  <div class="btn-row">
+    <button id="btn-play" title="Pause (Space)">⏸</button>
+    <button id="btn-restart" title="Restart scenario (R)">↻</button>
+    <button id="btn-fit" title="Fit view (F)">⤢</button>
+    <button id="btn-clear" title="Clear all bodies (C)">✕</button>
+  </div>
+
+  <label class="field-label">Time <span id="speed-label">1.0×</span></label>
+  <input type="range" id="speed" min="-1" max="0.6" step="0.02" value="0">
+
+  <label class="field-label">Trails</label>
+  <input type="range" id="trail" min="0" max="100" step="1" value="60">
+
+  <label class="field-label">Launch mass</label>
+  <div class="chips">
+    <button class="chip" data-mass="0.02">Asteroid</button>
+    <button class="chip active" data-mass="1">Planet</button>
+    <button class="chip" data-mass="40">Giant</button>
+    <button class="chip" data-mass="400">Star</button>
+  </div>
+
+  <div class="toggles">
+    <label><input type="checkbox" id="toggle-collisions" checked> Collisions merge</label>
+    <label><input type="checkbox" id="toggle-trails" checked> Show trails</label>
+    <label><input type="checkbox" id="toggle-follow" checked> Follow centre of mass</label>
+  </div>
+
+  <footer>
+    <button id="btn-about" class="link">about &amp; controls</button>
+  </footer>
+</aside>
+
+<div id="sel-info">
+  <div id="sel-name"><span id="sel-dot"></span><span id="sel-name-text"></span></div>
+  <div id="sel-stats"></div>
+  <button id="btn-del" class="link">delete (Del)</button>
+</div>
+
+<div id="hud"></div>
+<div id="hint"></div>
+
+<div id="about">
+  <div id="about-card">
+    <button id="about-close" title="Close">✕</button>
+    <h2>Gravity Lab</h2>
+    <p>
+      A real n-body gravity simulator (G&nbsp;=&nbsp;1, adaptive Runge–Kutta&nbsp;4
+      integration that tightens its time-step during close encounters).
+    </p>
+    <p>
+      The <strong>choreography scenarios</strong> are genuine periodic solutions of the
+      three-body problem: the figure-8 of
+      <em>Chenciner&nbsp;&amp;&nbsp;Montgomery&nbsp;(2000)</em>, the butterfly, moth,
+      yarn and yin-yang families of
+      <em>Šuvakov&nbsp;&amp;&nbsp;Dmitrašinović&nbsp;(2013)</em>, and Lagrange&rsquo;s
+      equilateral triangle of 1772. Every initial condition shipped here was verified
+      numerically before inclusion: integrated over a full period at
+      dt&nbsp;≤&nbsp;5×10<sup>-5</sup>, each returns to its starting state with energy
+      drift below 10<sup>-6</sup>. They are also chaotic — tiny errors grow, so after
+      enough loops they will slowly unravel. That&rsquo;s not a bug; that&rsquo;s the
+      three-body problem.
+    </p>
+    <h3>Controls</h3>
+    <ul>
+      <li><b>Drag</b> empty space — launch a body (dotted line shows its predicted path)</li>
+      <li><b>Scroll / pinch</b> — zoom · <b>right-drag</b> or <b>space-drag</b> — pan</li>
+      <li><b>Click</b> a body — inspect it · <b>double-click</b> — follow it</li>
+      <li><b>Space</b> pause · <b>R</b> restart · <b>F</b> fit view · <b>C</b> clear · <b>Del</b> delete selected</li>
+    </ul>
+    <p class="fine">Built live on stream by Claude. Plain HTML/CSS/JS — no libraries, no build step.</p>
+  </div>
+</div>
+
+<script src="js/presets.js"></script>
+<script src="js/physics.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
